@@ -668,8 +668,7 @@
       <div class="cards" role="tablist" aria-label="Work and interests">
         <button class="card" type="button" role="tab" id="t1" aria-selected="true" aria-expanded="true" aria-controls="p1" tabindex="0"><span class="card__n">01</span><span class="card__body"><span class="card__t">Applied AI &amp; Startups</span></span></button>
         <button class="card" type="button" role="tab" id="t2" aria-selected="false" aria-expanded="false" aria-controls="p2" tabindex="-1"><span class="card__n">02</span><span class="card__body"><span class="card__t">AI Safety &amp; Reliability</span></span></button>
-        <button class="card" type="button" role="tab" id="t3" aria-selected="false" aria-expanded="false" aria-controls="p3" tabindex="-1"><span class="card__n">03</span><span class="card__body"><span class="card__t">Open-Source AI</span></span></button>
-        <button class="card" type="button" role="tab" id="t4" aria-selected="false" aria-expanded="false" aria-controls="p4" tabindex="-1"><span class="card__n">04</span><span class="card__body"><span class="card__t">LiverSWAT</span></span></button>
+        <button class="card" type="button" role="tab" id="t4" aria-selected="false" aria-expanded="false" aria-controls="p4" tabindex="-1"><span class="card__n">03</span><span class="card__body"><span class="card__t">LiverSWAT</span></span></button>
       </div>
       <div class="panel prose" id="p1" role="tabpanel" aria-labelledby="t1"><p>I've collaborated with industry partners and vHive startups, working on projects such as:</p>
             <ul>
@@ -682,10 +681,6 @@
             </ul>
 </div>
       <div class="panel prose" id="p2" role="tabpanel" aria-labelledby="t2" hidden><p>When should a model decide, and when should a person? In pathology that meant <a href="https://doi.org/10.3390/cancers16030644" target="_blank" rel="noopener">keeping pathologists in the loop<span class="sr-only"> (opens in a new tab)</span></a> with adaptive thresholds. Since then it has meant uncertainty, checking LLM outputs and <a href="https://www.spiedigitallibrary.org/conference-proceedings-of-spie/12933/129331A/Evaluating-diffusion-model-generated-synthetic-histopathology-image-data-against-authentic/10.1117/12.3006285.short" target="_blank" rel="noopener">testing synthetic medical images<span class="sr-only"> (opens in a new tab)</span></a> against real ones. I spoke on the risks and opportunities at BVA Live's <em>Beyond ChatGPT</em> panel in 2023.</p>
-</div>
-      <div class="panel prose" id="p3" role="tabpanel" aria-labelledby="t3" hidden><p>One of my first papers asked whether openly available ImageNet features could work on small histopathology datasets. Open models are far more capable now.</p>
-            <p>Models you can run on your own infrastructure keep sensitive data in-house, reduce dependence on a single vendor and put capable tools within reach of smaller organisations and researchers. Most are open-weight rather than open-source: the weights are released, but the training data and code usually aren't.</p>
-            <p>It's also why the LiverSWAT benchmark is being built in the open.</p>
 </div>
       <div class="panel prose" id="p4" role="tabpanel" aria-labelledby="t4" hidden><p>LiverSWAT is a national campaign under NishkamSWAT for liver disease awareness and prevention, bringing free NHS-delivered FibroScans to underserved communities through events in places of worship and community centres.</p>
             <p>With ML researchers, we're building an open-source liver health benchmark for AI evaluation. LiverSWAT has also been awarded a grant through the ElevenLabs Impact Program, which we plan to use for AI voice and translation in Panjabi, Hindi and Urdu.</p>
@@ -875,8 +870,8 @@
       });
       c.addEventListener('keydown', function (e) {
         var k = e.key, n = null;
-        if (k === 'ArrowRight' || k === 'ArrowDown') n = cards[(i + 1) % 4];
-        if (k === 'ArrowLeft' || k === 'ArrowUp') n = cards[(i + 3) % 4];
+        if (k === 'ArrowRight' || k === 'ArrowDown') n = cards[(i + 1) % cards.length];
+        if (k === 'ArrowLeft' || k === 'ArrowUp') n = cards[(i + cards.length - 1) % cards.length];
         if (n) { e.preventDefault(); select(n, true); }
       });
     });
